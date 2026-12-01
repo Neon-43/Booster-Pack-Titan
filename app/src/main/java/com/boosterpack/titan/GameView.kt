@@ -890,7 +890,7 @@ class GameView(
         val shiny = ShinyModifier.roll(rng)
         val hero = state.heroes.firstOrNull { it.id == definition.id } ?: Hero.fromDefinition(definition).also { state.heroes.add(it) }
         if (cursedPack) {
-            val sacrificed = state.resolveCursedPack(copies)
+            val sacrificed = state.resolveCursedPack(maxOf(1, hero.copies))
             revealTitle = "CURSED CURSOR!\\n${definition.name} WAS SACRIFICED\\n+$sacrificed SKULLS"
             revealColor = 0xFF9B75FF.toInt()
             reveal = true; packSwipe = 0f; screenShake = 14f; screenFlash = 1f
