@@ -1,4 +1,4 @@
-herepackage com.boosterpack.titan
+package com.boosterpack.titan
 
 import android.content.Context
 import android.net.Uri
